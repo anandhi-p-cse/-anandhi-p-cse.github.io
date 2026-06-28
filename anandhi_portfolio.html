@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anandhi P – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:    #1a7a6e;
+      --teal-lt: #e6f4f2;
+      --gold:    #c8962a;
+      --dark:    #1a1a2e;
+      --mid:     #4a4a6a;
+      --light:   #f7f8fc;
+      --white:   #ffffff;
+      --border:  #dde3f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 2rem; height: 60px;
+    }
+    .nav-logo { font-weight: 700; color: var(--teal); font-size: 1.1rem; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 2rem 2rem;
+      background: linear-gradient(135deg, var(--dark) 0%, #16213e 60%, #0f3460 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; right: -20%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,122,110,0.3) 0%, transparent 70%);
+    }
+    .hero-content { text-align: center; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(26,122,110,0.25);
+      border: 1px solid rgba(26,122,110,0.5);
+      color: #7dd8cf;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      color: var(--white); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero h1 span { color: #7dd8cf; }
+    .hero-sub {
+      color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 2rem;
+      max-width: 520px; margin-left: auto; margin-right: auto;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2rem; }
+    .badge {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85); padding: 5px 14px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 500;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: white; padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #15665c; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4); color: white; padding: 12px 28px;
+      border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: white; transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--dark); margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--mid); margin-bottom: 1rem; font-size: 0.95rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card {
+      background: var(--teal-lt); border-radius: 12px; padding: 1.2rem;
+      text-align: center; border: 1px solid rgba(26,122,110,0.15);
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--teal); }
+    .stat-label { font-size: 0.78rem; color: var(--mid); margin-top: 2px; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--light); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+    .skill-pill {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 1rem; text-align: center;
+      font-weight: 600; font-size: 0.9rem; color: var(--dark);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(26,122,110,0.12); }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+    .project-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .project-tag {
+      display: inline-block; background: var(--teal-lt); color: var(--teal);
+      font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 6px;
+      margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .project-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--dark); }
+    .project-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── INTERNSHIPS ── */
+    #internships { background: var(--light); }
+    .intern-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .intern-card {
+      background: var(--white); border-radius: 12px; padding: 1.4rem 1.6rem;
+      border: 1.5px solid var(--border); display: flex; gap: 1.2rem; align-items: flex-start;
+    }
+    .intern-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--teal-lt); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .intern-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .intern-info p { font-size: 0.83rem; color: var(--mid); }
+
+    /* ── CERTIFICATES ── */
+    #certificates { background: var(--white); }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .cert-card {
+      background: var(--light); border-radius: 12px; padding: 1.2rem 1.4rem;
+      border: 1.5px solid var(--border);
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .cert-badge {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), #0f6b5e);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1rem; flex-shrink: 0;
+    }
+    .cert-info h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .cert-info p { font-size: 0.78rem; color: var(--mid); }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--light); }
+    .edu-timeline { display: flex; flex-direction: column; gap: 1.2rem; }
+    .edu-card {
+      background: var(--white); border-radius: 12px; padding: 1.4rem 1.6rem;
+      border: 1.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .edu-left h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .edu-left p { font-size: 0.85rem; color: var(--mid); }
+    .edu-score {
+      font-size: 1.4rem; font-weight: 700; color: var(--teal); white-space: nowrap;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, var(--dark), #16213e);
+      color: white; text-align: center;
+    }
+    #contact .section-label { color: #7dd8cf; }
+    #contact .section-title { color: white; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: white; text-decoration: none; padding: 12px 20px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 500; transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(26,122,110,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,0.4);
+      text-align: center; padding: 1.2rem; font-size: 0.78rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; gap: 0.5rem; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Anandhi P</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Open to Work · Chennai</div>
+    <h1>Hi, I'm <span>Anandhi P</span></h1>
+    <p class="hero-sub">Final Year BE Computer Science & Engineering Student at RMD Engineering College, passionate about building real-world software solutions.</p>
+    <div class="hero-badges">
+      <span class="badge">Python</span>
+      <span class="badge">Java</span>
+      <span class="badge">SQL</span>
+      <span class="badge">HTML & CSS</span>
+      <span class="badge">Machine Learning</span>
+      <span class="badge">Web Development</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a final year BE CSE student at RMD Engineering College, Tiruvallur. I have a strong academic record and a passion for technology and problem-solving.</p>
+        <p>I've gained hands-on experience through internships in Web Development and Python Programming at Internpe, and I've completed certifications from Deloitte, Infosys Springboard, and NPTEL.</p>
+        <p>I'm actively seeking opportunities in software development where I can grow, contribute, and make an impact.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">7.82</div>
+          <div class="stat-label">Current CGPA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">10th Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">87.33%</div>
+          <div class="stat-label">12th Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Technical Skills</p>
+    <h2 class="section-title">What I Know</h2>
+    <div class="skills-grid">
+      <div class="skill-pill"><div class="skill-icon">☕</div>Java</div>
+      <div class="skill-pill"><div class="skill-icon">🐍</div>Python</div>
+      <div class="skill-pill"><div class="skill-icon">🗄️</div>SQL</div>
+      <div class="skill-pill"><div class="skill-icon">🌐</div>HTML</div>
+      <div class="skill-pill"><div class="skill-icon">🎨</div>CSS</div>
+      <div class="skill-pill"><div class="skill-icon">🤖</div>Machine Learning</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">What I've Built</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Web Development</span>
+        <h3>E-Commerce Website</h3>
+        <p>Developed a fully responsive e-commerce website using HTML and CSS. Designed and structured home, product, cart, and checkout pages for seamless user navigation and experience.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Machine Learning</span>
+        <h3>Nutrient Recommendation System for Soil Fertilisation</h3>
+        <p>Built an ML model using Decision Tree algorithm to suggest optimal soil nutrients based on crop type and soil data — aimed at improving crop yield and promoting sustainable farming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section id="internships">
+  <div class="container">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Internships</h2>
+    <div class="intern-list">
+      <div class="intern-card">
+        <div class="intern-icon">💻</div>
+        <div class="intern-info">
+          <h3>Web Development Intern – Internpe (Online)</h3>
+          <p>Gained hands-on experience in front-end and back-end web development. Worked on real-world projects involving HTML, CSS, and web design principles.</p>
+        </div>
+      </div>
+      <div class="intern-card">
+        <div class="intern-icon">🐍</div>
+        <div class="intern-info">
+          <h3>Python Programming Intern – Internpe (Online)</h3>
+          <p>Built Python-based programs and practiced real-world problem solving with hands-on coding tasks and mini-projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="container">
+    <p class="section-label">Certifications</p>
+    <h2 class="section-title">Achievements</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-badge">🔐</div>
+        <div class="cert-info">
+          <h4>Cyber Security Virtual Experience</h4>
+          <p>Deloitte – Forage</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🐍</div>
+        <div class="cert-info">
+          <h4>Basics of Python Programming</h4>
+          <p>Infosys Springboard</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🗄️</div>
+        <div class="cert-info">
+          <h4>Database Management Systems</h4>
+          <p>NPTEL</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-timeline">
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>BE – Computer Science & Engineering</h3>
+          <p>RMD Engineering College, Tiruvallur, Tamil Nadu · 2023 – 2027</p>
+        </div>
+        <div class="edu-score">7.82 CGPA</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>Higher Secondary (12th)</h3>
+          <p>Government Girls Higher Secondary School, Sholavaram</p>
+        </div>
+        <div class="edu-score">87.33%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>SSLC (10th)</h3>
+          <p>Government Girls Higher Secondary School, Sholavaram</p>
+        </div>
+        <div class="edu-score">100%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact Me</h2>
+    <p style="color:rgba(255,255,255,0.65); max-width:480px; margin:0 auto; font-size:0.95rem;">
+      I'm actively looking for opportunities. Feel free to reach out — I'd love to connect!
+    </p>
+    <div class="contact-links">
+      <a href="mailto:anandhiparandhaman7@gmail.com" class="contact-link">
+        📧 anandhiparandhaman7@gmail.com
+      </a>
+      <a href="tel:9176731992" class="contact-link">
+        📞 9176731992
+      </a>
+      <a href="https://www.linkedin.com/in/anandhi-p-cse-dept-73817230a" target="_blank" class="contact-link">
+        💼 LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Anandhi P · Built with HTML & CSS
+</footer>
+
+</body>
+</html>
